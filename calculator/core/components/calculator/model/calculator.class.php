@@ -3,6 +3,7 @@
 use Juliettes\Sender\EmailSender;
 use Juliettes\Sender\SmsSender;
 use Juliettes\Sender\JulCrmSender;
+use Juliettes\Sender\P1SmsSender;
 
 //require MODX_CORE_PATH . 'components/calculator/vendor/autoload.php';
 require __DIR__ . '/../vendor/autoload.php';
@@ -73,13 +74,14 @@ class calculator
 
     public function sendMessage() {
         $pdoTools = $this->modx->getService('pdoTools');                
-        $smsSender = new SmsSender($this->modx);
+       // $smsSender = new SmsSender($this->modx);
+        $smsSender = new P1SmsSender($this->modx);
         $emailSender = new EmailSender($this->modx);
         $julCrmSender = new JulCrmSender($this->modx); 
         foreach($this->modx->getCollection('calculatorOder', ['status' => 1]) as $order) {
             $options = $this->prepareEmailOptions( $order->toArray());                        
             $msg = $pdoTools->getChunk('tpl.calculator.sms', $options);            
-            //$smsSender->send($options, $msg);
+            $smsSender->send($options, $msg);
 
             $msg = $pdoTools->getChunk('tpl.calculator.email', $options);
             $emailSender->send($options, $msg);
