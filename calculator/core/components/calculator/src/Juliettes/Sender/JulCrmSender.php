@@ -12,6 +12,7 @@ class JulCrmSender implements MessageSenderInterface {
     }
 
     public function send(array $options, string $message) {
+        $options['product_type'] = 'bracelet';
         $url = $this->modx->getOption('crm_url');
         $key = $this->modx->getOption('crm_key');
         if (empty($url) || empty($key)) return;

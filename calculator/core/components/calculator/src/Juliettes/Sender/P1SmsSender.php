@@ -34,7 +34,8 @@ class P1SmsSender implements MessageSenderInterface {
                 continue;
             }
             $smsItem = [
-                'channel' => $sender ? 'char' : 'digit',
+				'channel' => 'char',
+                'sender' => $sender,
                 'text' => $message,
                 'phone' => $phone,
             ];
