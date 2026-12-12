@@ -84,7 +84,7 @@ const baseUrl = process.env.MIX_BASE_URL
 
 const finish = ref(false)
 const submitPressed = ref(0)
-const currentStep = ref(4)
+const currentStep = ref(0)
 const chain = ref({ lenghts: [] })
 const items = ref([])
 const selectItemKey = ref()

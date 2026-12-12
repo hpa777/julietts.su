@@ -82,11 +82,16 @@ const text = ref('')
 
 const phoneCss = computed(() => ({ 'outline-red-500 outline-2 outline': phoneError.value }))
 const emailCss = computed(() => ({ 'outline-red-500 outline-2 outline': emailError.value }))
+const phonePrefix = computed(() => (props.lexicon.phone_mask ?? '').split('#')[0])
 
 const processPhoneNumber = (e) => {
-    let phone = e.target.value.replace(/[\s\-\(\)]/g, '')
-    if (phone.startsWith('8') && phone.length > 1) {
-        e.target.value = '7' + phone.substring(1)
+    const value = e.target.value
+    const digits = value.replace(/\D/g, '')
+    const subscriberDigits = value.trimStart().startsWith('+') ? digits.replace(/^7/, '') : digits
+
+    if (subscriberDigits.startsWith('8')) {
+        const rest = subscriberDigits.slice(1)
+        e.target.value = rest === '' ? phonePrefix.value : rest
     }
 }
 
